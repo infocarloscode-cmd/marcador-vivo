@@ -1,0 +1,183 @@
+:root {
+  --fondo: #0f1115;
+  --tarjeta: #181b22;
+  --borde: #2a2f3a;
+  --texto: #e8eaf0;
+  --tenue: #9aa1b1;
+  --acento: #22c55e;
+  --peligro: #ef4444;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); }
+
+/* ---------- Overlays: fondo transparente para OBS ---------- */
+
+body.modo-overlay { background: transparent; overflow: hidden; }
+
+.entra, .sale { transition: opacity 0.35s ease, transform 0.35s ease; }
+.sale { opacity: 0; pointer-events: none; }
+
+.marcador {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  font-weight: 700;
+  text-transform: uppercase;
+  filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.45));
+}
+.marcador.sale { transform: translate(-50%, -24px); }
+
+.marcador-equipo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 260px;
+  padding: 10px 22px;
+  background: linear-gradient(180deg, var(--color), color-mix(in srgb, var(--color) 60%, black));
+  color: white;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+}
+.marcador-equipo.lado-a { align-items: flex-end; border-radius: 10px 0 0 10px; }
+.marcador-equipo.lado-b { align-items: flex-start; border-radius: 0 10px 10px 0; }
+
+.marcador-mapas { display: flex; gap: 6px; }
+.marcador-mapas i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 2px solid rgb(255 255 255 / 0.8);
+}
+.marcador-mapas i.ganado { background: white; }
+
+.marcador-centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  padding: 6px 18px;
+  background: #0b0d11;
+  color: white;
+}
+.marcador-titulo { font-size: 13px; color: #b9c0cf; letter-spacing: 0.12em; }
+.marcador-puntos { font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+.marcador-puntos small { color: #6b7280; }
+.marcador-serie { font-size: 12px; color: #8b93a5; }
+
+.rotulo {
+  position: fixed;
+  left: 64px;
+  bottom: 96px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 28px 14px 22px;
+  border-left: 6px solid var(--acento);
+  background: rgb(11 13 17 / 0.92);
+  color: white;
+  filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.45));
+}
+.rotulo.sale { transform: translateX(-40px); }
+.rotulo strong { font-size: 34px; }
+.rotulo span { font-size: 20px; color: #b9c0cf; }
+
+.cronometro {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-shadow: 0 4px 24px rgb(0 0 0 / 0.6);
+}
+.cronometro span { font-size: 40px; text-transform: uppercase; letter-spacing: 0.2em; }
+.cronometro strong { font-size: 160px; font-variant-numeric: tabular-nums; line-height: 1; }
+.cronometro.terminado strong { animation: parpadeo 1s steps(2) infinite; }
+@keyframes parpadeo { 50% { opacity: 0.3; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .entra, .sale { transition: none; }
+  .cronometro.terminado strong { animation: none; }
+}
+
+/* ---------- Panel de control ---------- */
+
+.panel { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+.panel-cargando { padding: 48px; text-align: center; color: var(--tenue); }
+.panel-cabecera { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.panel-cabecera h1 { margin: 0; font-size: 22px; }
+.panel-cuerpo { border: 0; padding: 0; margin: 0; display: grid; gap: 16px; }
+.panel-cuerpo:disabled { opacity: 0.55; }
+
+.punto { font-size: 13px; color: var(--tenue); text-transform: capitalize; }
+.punto::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #eab308;
+}
+.punto.conectado::before { background: var(--acento); }
+.punto.desconectado::before { background: var(--peligro); }
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px;
+}
+.tarjeta h2 { margin: 0 0 12px; font-size: 16px; }
+.aviso { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.aviso p { margin: 0; flex-basis: 100%; }
+.error { border-color: var(--peligro); color: #fca5a5; margin-bottom: 16px; }
+.ayuda { color: var(--tenue); font-size: 14px; margin-top: 0; }
+
+.fila-titulo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.fila-titulo h2 { margin: 0; }
+.fila-botones { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 12px; }
+
+.campo { display: grid; gap: 4px; font-size: 13px; color: var(--tenue); margin-bottom: 10px; }
+.campo.en-linea { margin: 0; }
+
+input, select, button {
+  font: inherit;
+  color: var(--texto);
+  background: #0f1218;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: #4b5263; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+button.primario { background: var(--acento); border-color: var(--acento); color: #052e12; font-weight: 600; }
+button.peligro { color: #fca5a5; }
+input[type="color"] { padding: 2px; width: 44px; height: 40px; }
+input[type="number"] { width: 90px; }
+
+.equipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.equipo { display: grid; gap: 10px; padding: 12px; border-radius: 10px; border: 1px solid var(--borde); border-top: 4px solid var(--color); }
+.equipo-datos { display: flex; gap: 8px; }
+.equipo-datos input:not([type="color"]) { flex: 1; min-width: 0; }
+.equipo-puntos { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.equipo-puntos button { width: 56px; height: 56px; font-size: 28px; }
+.equipo-puntos output { font-size: 44px; font-weight: 700; min-width: 72px; text-align: center; font-variant-numeric: tabular-nums; }
+
+.interruptor { font-size: 13px; }
+.interruptor.activo { background: color-mix(in srgb, var(--acento) 25%, transparent); border-color: var(--acento); }
+
+.cronometro-panel { font-size: 40px; font-weight: 700; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+
+.url { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.url code { flex: 1; overflow-x: auto; padding: 8px 10px; background: #0f1218; border-radius: 8px; font-size: 13px; }
